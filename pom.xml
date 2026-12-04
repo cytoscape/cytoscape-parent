@@ -28,7 +28,7 @@
 		<osgi.compendium.version>7.0.0</osgi.compendium.version>
 
 		<!-- Karaf framework version. Used by both GUI/Headless -->
-		<karaf.version>4.4.10</karaf.version>
+		<karaf.version>4.5.0</karaf.version>
 
 		<!-- PAX Exam version. This is for integration testing -->
 		<pax.exam.version>4.14.0</pax.exam.version>
