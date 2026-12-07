@@ -33,6 +33,9 @@
 		<!-- PAX Exam version. This is for integration testing -->
 		<pax.exam.version>4.14.0</pax.exam.version>
 
+		<!-- Java release used to compile all modules that inherit from this pom -->
+		<java.release>25</java.release>
+
 		<!-- Maven Plugin versions -->
 		<maven-paxexam-plugin.version>1.2.4</maven-paxexam-plugin.version>
 		<maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
@@ -80,7 +83,7 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>${maven-compiler-plugin.version}</version>
 				<configuration>
-					<release>21</release>
+					<release>${java.release}</release>
 					<optimize>true</optimize>
 					<showWarnings>true</showWarnings>
 					<showDeprecation>true</showDeprecation>
