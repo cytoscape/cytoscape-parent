@@ -68,6 +68,24 @@
 	</distributionManagement>
 
 	<build>
+		<pluginManagement>
+			<plugins>
+				<!-- maven-bundle-plugin 6.0.0 ships bnd 7.0.0, which does not recognize Java 25 class files and writes
+				     Require-Capability osgi.ee=UNKNOWN, so the bundle cannot resolve. Every module inherits this newer bnd. -->
+				<plugin>
+					<groupId>org.apache.felix</groupId>
+					<artifactId>maven-bundle-plugin</artifactId>
+					<version>${maven-bundle-plugin.version}</version>
+					<dependencies>
+						<dependency>
+							<groupId>biz.aQute.bnd</groupId>
+							<artifactId>biz.aQute.bndlib</artifactId>
+							<version>7.2.0</version>
+						</dependency>
+					</dependencies>
+				</plugin>
+			</plugins>
+		</pluginManagement>
 		<plugins>
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
@@ -110,7 +128,7 @@
 					</links>
 					<footer>Cytoscape 3 Core API</footer>
 					<header>Cytoscape 3 Core API</header>
-					<bottom>Copyright 2021 Cytoscape Consortium. All rights reserved.</bottom>
+					<bottom>Copyright 2026 Cytoscape Consortium. All rights reserved.</bottom>
 					<tagletArtifacts>
 						<tagletArtifact>
 							<groupId>org.cytoscape</groupId>
