@@ -19,35 +19,38 @@
 		<mockito.version>3.2.4</mockito.version>
 
 		<!-- Felix OSGi framework version -->
-		<felix.version>6.0.5</felix.version>
+		<felix.version>7.0.5</felix.version>
 
 		<!-- OSGi framework version -->
-		<osgi.api.version>7.0.0</osgi.api.version>
+		<osgi.api.version>8.0.0</osgi.api.version>
 
 		<!-- OSGi compendium version -->
 		<osgi.compendium.version>7.0.0</osgi.compendium.version>
 
 		<!-- Karaf framework version. Used by both GUI/Headless -->
-		<karaf.version>4.3.9</karaf.version>
+		<karaf.version>4.5.0</karaf.version>
 
 		<!-- PAX Exam version. This is for integration testing -->
-		<pax.exam.version>1.2.2</pax.exam.version>
+		<pax.exam.version>4.14.0</pax.exam.version>
+
+		<!-- Java release used to compile all modules that inherit from this pom -->
+		<java.release>25</java.release>
 
 		<!-- Maven Plugin versions -->
 		<maven-paxexam-plugin.version>1.2.4</maven-paxexam-plugin.version>
-		<maven-compiler-plugin.version>3.8.0</maven-compiler-plugin.version>
-		<maven-javadoc-plugin.version>3.5.0</maven-javadoc-plugin.version>
-		<maven-source-plugin.version>3.0.1</maven-source-plugin.version>
-		<maven-release-plugin.version>2.5.3</maven-release-plugin.version>
-		<maven-pax-plugin.version>1.5</maven-pax-plugin.version>
-		<maven-bundle-plugin.version>5.1.2</maven-bundle-plugin.version>
-		<maven-jar-plugin.version>3.1.1</maven-jar-plugin.version>
-		<maven-surefire-plugin.version>3.0.0-M3</maven-surefire-plugin.version>
-		<maven-assembly-plugin.version>3.1.1</maven-assembly-plugin.version>
+		<maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
+		<maven-javadoc-plugin.version>3.11.2</maven-javadoc-plugin.version>
+		<maven-source-plugin.version>3.3.1</maven-source-plugin.version>
+		<maven-release-plugin.version>3.1.1</maven-release-plugin.version>
+		<maven-pax-plugin.version>3.15.1</maven-pax-plugin.version>
+		<maven-bundle-plugin.version>6.0.0</maven-bundle-plugin.version>
+		<maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
+		<maven-surefire-plugin.version>3.5.3</maven-surefire-plugin.version>
+		<maven-assembly-plugin.version>3.7.1</maven-assembly-plugin.version>
 		<maven-enforcer-plugin.version>1.0</maven-enforcer-plugin.version>
-		<maven-dependency-plugin.version>3.1.1</maven-dependency-plugin.version>
-		<maven-resources-plugin.version>3.1.0</maven-resources-plugin.version>
-		<maven-replacer-plugin.version>1.3.9</maven-replacer-plugin.version>
+		<maven-dependency-plugin.version>3.8.1</maven-dependency-plugin.version>
+		<maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
+		<maven-replacer-plugin.version>1.4.1</maven-replacer-plugin.version>
 
 	</properties>
 
@@ -65,6 +68,24 @@
 	</distributionManagement>
 
 	<build>
+		<pluginManagement>
+			<plugins>
+				<!-- maven-bundle-plugin 6.0.0 ships bnd 7.0.0, which does not recognize Java 25 class files and writes
+				     Require-Capability osgi.ee=UNKNOWN, so the bundle cannot resolve. Every module inherits this newer bnd. -->
+				<plugin>
+					<groupId>org.apache.felix</groupId>
+					<artifactId>maven-bundle-plugin</artifactId>
+					<version>${maven-bundle-plugin.version}</version>
+					<dependencies>
+						<dependency>
+							<groupId>biz.aQute.bnd</groupId>
+							<artifactId>biz.aQute.bndlib</artifactId>
+							<version>7.2.0</version>
+						</dependency>
+					</dependencies>
+				</plugin>
+			</plugins>
+		</pluginManagement>
 		<plugins>
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
@@ -80,7 +101,7 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>${maven-compiler-plugin.version}</version>
 				<configuration>
-					<release>17</release>
+					<release>${java.release}</release>
 					<optimize>true</optimize>
 					<showWarnings>true</showWarnings>
 					<showDeprecation>true</showDeprecation>
@@ -107,7 +128,7 @@
 					</links>
 					<footer>Cytoscape 3 Core API</footer>
 					<header>Cytoscape 3 Core API</header>
-					<bottom>Copyright 2021 Cytoscape Consortium. All rights reserved.</bottom>
+					<bottom>Copyright 2026 Cytoscape Consortium. All rights reserved.</bottom>
 					<tagletArtifacts>
 						<tagletArtifact>
 							<groupId>org.cytoscape</groupId>
